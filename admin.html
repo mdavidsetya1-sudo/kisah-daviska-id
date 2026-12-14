@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mode Admin Undangan — Viska &amp; David</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#231f1a;--muted:#6f665c;--accent:#8a5a32;--accent2:#6b4322;--line:#e5ddd2;--ok:#1f7a4c;--ok2:#165b38;--err:#b42318;--warn:#9a5b13}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+.hidden{display:none!important}
+
+/* Login Gate */
+.login-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#fbf8f3,#efe7db)}
+.login-card{width:100%;max-width:460px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:0 14px 40px rgba(35,31,26,.08)}
+.login-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#f4ece2;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:10px}
+.login-card h1{margin:0 0 6px;font-size:21px;color:var(--ink)}
+.login-card .lead{margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.5}
+.guide-box{margin-top:16px;padding:12px 14px;border-radius:12px;background:#faf7f2;border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+.guide-box strong{color:var(--ink)}
+.guide-box a{color:var(--accent);font-weight:600}
+
+/* Top Header */
+header{position:sticky;top:0;z-index:30;background:#1f1b17;color:#fff;padding:13px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:17px;font-weight:600}
+header .sub{font-size:12px;color:#cfc4b6;margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{border:1px solid transparent;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;font-family:inherit}
+button:disabled{opacity:.6;cursor:wait}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2)}
+.btn-publish{background:var(--ok);color:#fff}.btn-publish:hover{background:var(--ok2)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)}.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}.btn-outline:hover{background:#faf7f2}
+.btn-danger{background:#fff;color:var(--err);border-color:#f3c6c3}.btn-danger:hover{background:#fef2f2}
+.btn-sm{padding:6px 10px;font-size:12px}
+.btn-full{width:100%}
+
+/* Layout */
+.wrap{max-width:1180px;margin:18px auto 72px;padding:0 16px}
+.banner-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;margin-bottom:16px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:12px}
+.banner-bar.dirty{background:#fef8ef;border-color:#e8c79b;color:#7a4712}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.tab{background:#ebe4da;color:var(--ink);border:none;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.card h2{margin:0 0 14px;font-size:15px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:8px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:#fcfbf9;color:var(--ink)}
+.field textarea{min-height:78px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+.input-row{display:flex;gap:6px}
+.input-row input{flex:1}
+.check{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#faf7f2;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;cursor:pointer;font-size:13px}
+.check input{width:17px;height:17px;accent-color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* Story */
+.story-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fcfaf7}
+.story-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.story-badge{font-size:12px;font-weight:700;color:var(--accent)}
+.story-tools{display:flex;gap:6px}
+.story-layout{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.story-layout{grid-template-columns:1fr}}
+
+/* Media */
+.media-group{margin-bottom:24px}
+.media-group h3{margin:0 0 12px;font-size:15px;color:var(--ink)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.mcard.staged{border-color:var(--ok);box-shadow:0 0 0 2px rgba(31,122,76,.14)}
+.mprev{height:180px;background:#efeae2;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.mprev img,.mprev video{width:100%;height:100%;object-fit:cover}
+.mprev audio{width:90%}
+.mbadge{position:absolute;top:8px;left:8px;background:var(--ok);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.mbody{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mtitle{font-size:13px;font-weight:700}
+.mmeta{font-size:11px;color:var(--muted);word-break:break-all}
+.mactions{display:flex;gap:6px;margin-top:auto}
+.mactions button{flex:1}
+
+/* Deploy & Progress */
+.deploy-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.deploy-row:last-child{border-bottom:none}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#e7f6ee;color:var(--ok)}
+.pill.old{background:#efeae2;color:var(--muted)}
+.progress-overlay{position:fixed;inset:0;background:rgba(20,17,14,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:90}
+.progress-card{width:100%;max-width:440px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.progress-card h3{margin:0 0 8px;font-size:16px}
+.progress-bar{height:10px;border-radius:999px;background:#efeae2;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .25s}
+.progress-log{font-size:12px;color:var(--muted);min-height:36px;line-height:1.5}
+
+.toast{position:fixed;right:18px;bottom:18px;padding:12px 16px;border-radius:10px;color:#fff;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none;z-index:99;max-width:420px}
+.toast.show{opacity:1;transform:none}.toast.ok{background:var(--ok)}.toast.err{background:var(--err)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN GATE -->
+<div class="login-shell" id="loginShell">
+  <div class="login-card">
+    <span class="login-badge">Mode Admin Online</span>
+    <h1>Kelola Undangan Viska &amp; David</h1>
+    <p class="lead">Edit teks, <em>Journey of Love</em>, dan ganti foto langsung dari browser HP/laptop. Perubahan otomatis tayang ke Netlify tanpa seret folder lagi.</p>
+
+    <div class="field">
+      <label>Alamat Situs / Site ID Netlify</label>
+      <input id="loginSite" placeholder="daviskawedding.netlify.app">
+    </div>
+    <div class="field">
+      <label>Personal Access Token Netlify</label>
+      <div class="input-row">
+        <input id="loginToken" type="password" placeholder="nfp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+        <button type="button" class="btn btn-outline btn-sm" id="btnToggleTok" onclick="toggleTokenVis()">Lihat</button>
+      </div>
+    </div>
+    <label class="check">
+      <input type="checkbox" id="rememberToken" checked>
+      <span>Ingat token di perangkat ini agar tidak perlu login ulang</span>
+    </label>
+    <button type="button" class="btn btn-primary btn-full" id="btnLogin" onclick="doLogin()">Masuk ke Mode Admin</button>
+    <div id="loginError" class="hint" style="color:var(--err);margin-top:10px;font-weight:600"></div>
+
+    <div class="guide-box">
+      <strong>Cara mengambil Token Netlify (cukup 1 kali):</strong><br>
+      1. Buka <a href="https://app.netlify.com/user/applications#personal-access-tokens" target="_blank" rel="noopener">Netlify &rarr; User Settings &rarr; Applications</a>.<br>
+      2. Klik <strong>New access token</strong>, beri nama <code>Admin Undangan</code>, lalu klik <strong>Generate token</strong>.<br>
+      3. Salin token yang muncul (awalan <code>nfp_...</code>) dan tempel di kolom atas.<br>
+      <em>Aman: token hanya tersimpan di browser Anda sendiri, tidak pernah dibagikan ke pengunjung undangan.</em>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="adminApp" class="hidden">
+  <header>
+    <div>
+      <h1>Mode Admin — Viska &amp; David</h1>
+      <div class="sub" id="headerSub">Terhubung ke Netlify</div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-ghost" id="btnViewLive" href="/" target="_blank">Lihat Undangan</a>
+      <a class="btn btn-ghost" href="/kirim" target="_blank">Link Tamu (/kirim)</a>
+      <button class="btn btn-publish" type="button" id="btnPublish" onclick="publishChanges()">Simpan &amp; Publish ke Netlify</button>
+      <button class="btn btn-ghost" type="button" onclick="logout()">Keluar</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="banner-bar" id="statusBar">
+      <span id="statusText">Data terbaru dimuat langsung dari undangan aktif.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-outline btn-sm" onclick="reloadFromLive()">Muat Ulang Data</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="mempelai">1. Mempelai &amp; Meta</button>
+      <button class="tab" data-tab="acara">2. Acara &amp; Lokasi</button>
+      <button class="tab" data-tab="gift">3. Amplop &amp; Tampilan</button>
+      <button class="tab" data-tab="story">4. Journey of Love</button>
+      <button class="tab" data-tab="teks">5. Kutipan &amp; Teks</button>
+      <button class="tab" data-tab="media">6. Foto, Video &amp; Musik</button>
+      <button class="tab" data-tab="history">7. Riwayat &amp; Rollback</button>
+    </div>
+
+    <section class="panel active" id="tab-mempelai">
+      <div class="grid">
+        <div class="card">
+          <h2>Info Situs &amp; Preview WhatsApp</h2>
+          <div class="field"><label>Judul Tab &amp; Preview WA</label><input id="site_title"></div>
+          <div class="field"><label>Deskripsi Preview WA</label><textarea id="og_description"></textarea></div>
+          <div class="field"><label>Nama Pasangan di Cover &amp; QR</label><input id="cover_couple"></div>
+        </div>
+        <div class="card">
+          <h2>Mempelai Wanita</h2>
+          <div class="field"><label>Nama Panggilan</label><input id="bride_nick"></div>
+          <div class="field"><label>Nama Lengkap &amp; Gelar</label><input id="bride_full"></div>
+          <div class="field"><label>Keterangan Orang Tua (Enter untuk baris baru)</label><textarea id="bride_parents"></textarea></div>
+          <div class="field"><label>Teks Tombol Instagram</label><input id="bride_ig_text"></div>
+          <div class="field"><label>Tautan URL Instagram</label><input id="bride_ig_url"></div>
+        </div>
+        <div class="card">
+          <h2>Mempelai Pria</h2>
+          <div class="field"><label>Nama Panggilan</label><input id="groom_nick"></div>
+          <div class="field"><label>Nama Lengkap &amp; Gelar</label><input id="groom_full"></div>
+          <div class="field"><label>Keterangan Orang Tua (Enter untuk baris baru)</label><textarea id="groom_parents"></textarea></div>
+          <div class="field"><label>Teks Tombol Instagram</label><input id="groom_ig_text"></div>
+          <div class="field"><label>Tautan URL Instagram</label><input id="groom_ig_url"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-acara">
+      <div class="grid">
+        <div class="card">
+          <h2>Acara 1 (Akad Nikah)</h2>
+          <div class="field"><label>Judul Acara</label><input id="akad_title"></div>
+          <div class="field"><label>Hari &amp; Tanggal</label><input id="akad_date"></div>
+          <div class="field"><label>Jam</label><input id="akad_time"></div>
+          <div class="field"><label>Nama Tempat / Kediaman</label><input id="akad_place"></div>
+          <div class="field"><label>Alamat Lengkap</label><textarea id="akad_addr"></textarea></div>
+          <div class="field"><label>Link Google Maps</label><input id="akad_maps"></div>
+        </div>
+        <div class="card">
+          <h2>Acara 2 (Ramah Tamah)</h2>
+          <div class="field"><label>Judul Acara</label><input id="resepsi_title"></div>
+          <div class="field"><label>Hari &amp; Tanggal</label><input id="resepsi_date"></div>
+          <div class="field"><label>Jam</label><input id="resepsi_time"></div>
+          <div class="field"><label>Nama Tempat / Kediaman</label><input id="resepsi_place"></div>
+          <div class="field"><label>Alamat Lengkap</label><textarea id="resepsi_addr"></textarea></div>
+          <div class="field"><label>Link Google Maps</label><input id="resepsi_maps"></div>
+        </div>
+        <div class="card">
+          <h2>Countdown, Kalender &amp; Kartu Akses</h2>
+          <div class="field"><label>Waktu Hitung Mundur (WIB)</label><input id="countdown_dt" type="datetime-local"></div>
+          <div class="field"><label>Link Tombol Simpan Kalender</label><textarea id="calendar_url"></textarea></div>
+          <div class="field"><label>Lokasi di Kartu Akses QR</label><input id="qr_venue"></div>
+          <div class="field"><label>Tanggal di Kartu Akses QR</label><input id="qr_date"></div>
+          <div class="field"><label>Sesi di Kartu Akses QR</label><input id="qr_session"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-gift">
+      <div class="grid">
+        <div class="card">
+          <h2>Rekening 1</h2>
+          <div class="field"><label>Nama Bank / E-Wallet</label><input id="bank1_name"></div>
+          <div class="field"><label>Nomor Rekening</label><input id="bank1_num"></div>
+          <div class="field"><label>Nama Pemilik (contoh: a.n. ...)</label><input id="bank1_owner"></div>
+        </div>
+        <div class="card">
+          <h2>Rekening 2</h2>
+          <div class="field"><label>Nama Bank / E-Wallet</label><input id="bank2_name"></div>
+          <div class="field"><label>Nomor Rekening</label><input id="bank2_num"></div>
+          <div class="field"><label>Nama Pemilik (contoh: a.n. ...)</label><input id="bank2_owner"></div>
+        </div>
+        <div class="card">
+          <h2>Kirim Kado, WA &amp; Sakelar Bagian</h2>
+          <div class="field"><label>Alamat Kirim Kado Fisik</label><textarea id="gift_addr"></textarea></div>
+          <div class="field"><label>Nomor WhatsApp Konfirmasi (awalan 62)</label><input id="wa_number"></div>
+          <label class="check"><input type="checkbox" id="hide_gift_registry"> <span>Sembunyikan Tombol Gift Registry &amp; Rekomendasi Kado</span></label>
+          <label class="check"><input type="checkbox" id="hide_live_streaming"> <span>Sembunyikan Bagian Live Streaming</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-story">
+      <div class="story-layout">
+        <div class="card">
+          <h2>Header &amp; Foto Kisah Cinta</h2>
+          <div class="field"><label>Judul Bagian</label><input id="story_heading"></div>
+          <div id="storyPhotoCard"></div>
+          <p class="hint" style="margin-top:10px">Tata letak timeline dan animasi scroll tetap mengikuti desain referensi Attarivitation.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px">
+            <h2 style="border:none;margin:0;padding:0">Tahapan Perjalanan Cinta (Viska &amp; David)</h2>
+            <button type="button" class="btn btn-outline btn-sm" onclick="addStoryItem()">+ Tambah Tahap</button>
+          </div>
+          <div id="storyList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-teks">
+      <div class="grid">
+        <div class="card">
+          <h2>Kutipan Pembuka &amp; Acara</h2>
+          <div class="field"><label>Quote Cover Kiri</label><textarea id="quote_cover"></textarea></div>
+          <div class="field"><label>Ayat / Kutipan Pembuka</label><textarea id="quote_opening"></textarea></div>
+          <div class="field"><label>Kutipan Save the Date</label><textarea id="quote_save_date"></textarea></div>
+          <div class="field"><label>Catatan Dresscode</label><textarea id="dresscode_note"></textarea></div>
+        </div>
+        <div class="card">
+          <h2>Kutipan Galeri, Gift &amp; Penutup</h2>
+          <div class="field"><label>Kutipan Galeri Our Moment</label><textarea id="quote_gallery"></textarea></div>
+          <div class="field"><label>Teks Pengantar Wedding Gift</label><textarea id="gift_intro"></textarea></div>
+          <div class="field"><label>Kutipan Penutup Galeri</label><textarea id="quote_closing"></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-media">
+      <div class="card" style="margin-bottom:16px">
+        <div class="hint">Setiap foto yang Anda pilih otomatis dikonversi ke format <b>WebP kualitas tinggi</b> langsung di browser. Anda bisa mengganti beberapa foto sekaligus, lalu klik <b>Simpan &amp; Publish ke Netlify</b> satu kali — hanya file yang berubah saja yang diunggah sehingga proses selesai dalam hitungan detik.</div>
+      </div>
+      <div id="mediaContainer"></div>
+    </section>
+
+    <section class="panel" id="tab-history">
+      <div class="grid">
+        <div class="card">
+          <h2>Riwayat Publish di Netlify (Rollback 1-Klik)</h2>
+          <p class="hint">Setiap kali Anda menekan <b>Simpan &amp; Publish</b>, Netlify otomatis menyimpan versi sebelumnya. Jika ada kesalahan, klik <b>Pulihkan Versi Ini</b>.</p>
+          <div id="deployHistory">Memuat riwayat...</div>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:12px" onclick="loadDeployHistory()">Segarkan Riwayat</button>
+        </div>
+        <div class="card">
+          <h2>Info Koneksi &amp; Cadangan</h2>
+          <div id="connInfo" class="hint" style="margin-bottom:12px"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadHtmlBackup()">Unduh Backup index.html</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="logout()">Keluar &amp; Hapus Token di Browser</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PROGRESS MODAL -->
+<div class="progress-overlay hidden" id="progressModal">
+  <div class="progress-card">
+    <h3 id="progressTitle">Menayangkan ke Netlify...</h3>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-log" id="progressLog">Mempersiapkan file...</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="filePicker" style="display:none">
+
+<script>
+const STORAGE_SITE_KEY = 'daviska_admin_site';
+const STORAGE_TOKEN_KEY = 'daviska_admin_token';
+const DEFAULT_SITE = (location.hostname && location.hostname.endsWith('.netlify.app')) ? location.hostname : 'daviskawedding.netlify.app';
+const DEFAULT_STORY_RIDS = ['316ccbd', '060833b', '6016cea', '0d57a4d'];
+
+const MEDIA_SLOTS = [
+  { slot: 'assets/couple/left-cover.webp', label: 'Cover Utama & Preview WA', type: 'image', group: 'Foto Utama' },
+  { slot: 'assets/couple/bride.webp', label: 'Foto Mempelai Wanita (Viska)', type: 'image', group: 'Foto Utama' },
+  { slot: 'assets/couple/groom.webp', label: 'Foto Mempelai Pria (David)', type: 'image', group: 'Foto Utama' },
+  { slot: 'assets/couple/love-story.webp', label: 'Foto Journey of Love', type: 'image', group: 'Foto Utama' },
+  { slot: 'assets/couple/quote-bg.webp', label: 'Latar Kutipan / Quote', type: 'image', group: 'Foto Utama' },
+  { slot: 'assets/couple/gift.webp', label: 'Foto Bagian Wedding Gift', type: 'image', group: 'Foto Utama' },
+  { slot: 'assets/couple/gallery-01.webp', label: 'Galeri 01', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-02.webp', label: 'Galeri 02', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-03.webp', label: 'Galeri 03', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-04.webp', label: 'Galeri 04', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-05.webp', label: 'Galeri 05', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-06.webp', label: 'Galeri 06', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-07.webp', label: 'Galeri 07', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-08.webp', label: 'Galeri 08', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-09.webp', label: 'Galeri 09', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-10.webp', label: 'Galeri 10', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-11.webp', label: 'Galeri 11', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/couple/gallery-12.webp', label: 'Galeri 12', type: 'image', group: 'Galeri Foto' },
+  { slot: 'assets/sandhayu/MOTION-SANDHAYU-CUT.mp4', label: 'Video Latar Utama (MP4)', type: 'video', group: 'Video & Musik' },
+  { slot: 'assets/sandhayu/Video-Slide-Wedding-Frame.webm', label: 'Video Wedding Frame (WebM)', type: 'video', group: 'Video & Musik' },
+  { slot: 'assets/sandhayu/SANDHAYU-SONG-Donkgedank-KASWOSIH-Backsound-Nusantara-Relaxing-Music.mp3', label: 'Musik Latar Undangan (MP3)', type: 'audio', group: 'Video & Musik' }
+];
+
+const TEXT_FIELDS = [
+  'site_title','og_description','cover_couple',
+  'bride_nick','bride_full','bride_parents','bride_ig_text','bride_ig_url',
+  'groom_nick','groom_full','groom_parents','groom_ig_text','groom_ig_url',
+  'countdown_dt','calendar_url',
+  'akad_title','akad_date','akad_time','akad_place','akad_addr','akad_maps',
+  'resepsi_title','resepsi_date','resepsi_time','resepsi_place','resepsi_addr','resepsi_maps',
+  'qr_venue','qr_date','qr_session',
+  'bank1_name','bank1_num','bank1_owner','bank2_name','bank2_num','bank2_owner',
+  'gift_addr','wa_number','story_heading',
+  'quote_cover','quote_opening','quote_save_date','dresscode_note','quote_gallery','gift_intro','quote_closing'
+];
+const CHECK_FIELDS = ['hide_gift_registry','hide_live_streaming'];
+
+let state = {
+  siteInput: DEFAULT_SITE,
+  siteId: '',
+  siteName: '',
+  liveUrl: 'https://' + DEFAULT_SITE,
+  token: '',
+  rawIndexHtml: '',
+  storyItems: [],
+  stagedFiles: {}, // { 'assets/couple/bride.webp': { bytes: Uint8Array, previewUrl, sizeKb } }
+  currentSlot: null,
+  mediaCacheBust: Date.now(),
+  textDirty: false
+};
+
+/* ===== UI HELPERS ===== */
+function toast(msg, isErr = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + (isErr ? 'err' : 'ok');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), 3600);
+}
+
+function setProgress(show, pct = 0, log = '', title = 'Menayangkan ke Netlify...') {
+  const modal = document.getElementById('progressModal');
+  modal.classList.toggle('hidden', !show);
+  if (show) {
+    document.getElementById('progressTitle').textContent = title;
+    document.getElementById('progressFill').style.width = Math.max(0, Math.min(100, pct)) + '%';
+    document.getElementById('progressLog').textContent = log;
+  }
+}
+
+function toggleTokenVis() {
+  const inp = document.getElementById('loginToken');
+  const btn = document.getElementById('btnToggleTok');
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.textContent = show ? 'Sembunyi' : 'Lihat';
+}
+
+function updateStatusBar() {
+  const bar = document.getElementById('statusBar');
+  const txt = document.getElementById('statusText');
+  const stagedCount = Object.keys(state.stagedFiles).length;
+  const parts = [];
+  if (state.textDirty) parts.push('perubahan teks/cerita');
+  if (stagedCount > 0) parts.push(stagedCount + ' file media baru');
+  if (parts.length) {
+    bar.classList.add('dirty');
+    txt.textContent = 'Ada ' + parts.join(' & ') + ' yang belum ditayangkan. Klik "Simpan & Publish ke Netlify" saat siap.';
+  } else {
+    bar.classList.remove('dirty');
+    txt.textContent = 'Semua data sinkron dengan undangan aktif (' + state.liveUrl + ').';
+  }
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ===== HTML PARSER / WRITER (EXACT PARITY WITH INDEX.HTML WIDGETS) ===== */
+const _decEl = document.createElement('textarea');
+function unescapeHtml(str) {
+  _decEl.innerHTML = str || '';
+  return _decEl.value;
+}
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function stripTags(s) {
+  let out = String(s || '');
+  out = out.replace(/<br\s*\/?>/gi, '\n');
+  out = out.replace(/<\/p>\s*<p[^>]*>/gi, '\n');
+  out = out.replace(/<[^>]+>/g, '');
+  return unescapeHtml(out).trim();
+}
+function findDivInnerSpan(text, openRegex, startPos = 0) {
+  const slice = text.slice(startPos);
+  const mOpen = slice.match(openRegex);
+  if (!mOpen) return null;
+  const innerStart = startPos + mOpen.index + mOpen[0].length;
+  const re = /<div\b|<\/div>/gi;
+  re.lastIndex = innerStart;
+  let depth = 1;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    if (m[0].toLowerCase().startsWith('<div')) depth++;
+    else {
+      depth--;
+      if (depth === 0) return [innerStart, m.index];
+    }
+  }
+  return null;
+}
+function findWidgetContainer(doc, wid) {
+  const pos = doc.indexOf('data-id="' + wid + '"');
+  if (pos === -1) return null;
+  const span = findDivInnerSpan(doc, /<div\s+class="elementor-widget-container">/i, pos);
+  if (!span || span[0] - pos > 2000) return null;
+  return span;
+}
+function getWidgetInner(doc, wid) {
+  const span = findWidgetContainer(doc, wid);
+  return span ? doc.slice(span[0], span[1]) : '';
+}
+function setWidgetInner(doc, wid, newInner) {
+  const span = findWidgetContainer(doc, wid);
+  if (!span) return doc;
+  return doc.slice(0, span[0]) + newInner + doc.slice(span[1]);
+}
+function getHeadingText(doc, wid) {
+  const inner = getWidgetInner(doc, wid);
+  const m = inner.match(/<(h[1-6]|p)[^>]*>([\s\S]*?)<\/\1>/i);
+  return m ? stripTags(m[2]) : stripTags(inner);
+}
+function setHeadingText(doc, wid, value, multiline = false) {
+  const inner = getWidgetInner(doc, wid);
+  if (!inner) return doc;
+  let esc = escapeHtml(String(value || '').trim());
+  if (multiline) esc = esc.split(/\r?\n/).map(l => l.trim()).join('<br>');
+  let replaced = false;
+  const newInner = inner.replace(/(<(?:h[1-6]|p)[^>]*>)([\s\S]*?)(<\/(?:h[1-6]|p)>)/i, (_, a, _b, c) => {
+    replaced = true;
+    return a + esc + c;
+  });
+  return replaced ? setWidgetInner(doc, wid, newInner) : doc;
+}
+function getTextEditor(doc, wid) {
+  return stripTags(getWidgetInner(doc, wid));
+}
+function setTextEditor(doc, wid, value) {
+  const lines = String(value || '').trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return doc;
+  const newInner = lines.map(ln => '<p>' + escapeHtml(ln) + '</p>').join('');
+  return setWidgetInner(doc, wid, newInner);
+}
+function getIconBox(doc, wid) {
+  const inner = getWidgetInner(doc, wid);
+  const mt = inner.match(/class="elementor-icon-box-title"[^>]*>\s*<span[^>]*>([\s\S]*?)<\/span>/i);
+  const md = inner.match(/class="elementor-icon-box-description"[^>]*>([\s\S]*?)<\/p>/i);
+  return [mt ? stripTags(mt[1]) : '', md ? stripTags(md[1]) : ''];
+}
+function setIconBox(doc, wid, title, desc) {
+  let inner = getWidgetInner(doc, wid);
+  if (!inner) return doc;
+  const tEsc = escapeHtml(String(title || '').trim());
+  const dEsc = escapeHtml(String(desc || '').trim());
+  inner = inner.replace(/(class="elementor-icon-box-title"[^>]*>\s*<span[^>]*>)([\s\S]*?)(<\/span>)/i, (_, a, _b, c) => a + tEsc + c);
+  inner = inner.replace(/(class="elementor-icon-box-description"[^>]*>)([\s\S]*?)(<\/p>)/i, (_, a, _b, c) => a + dEsc + c);
+  return setWidgetInner(doc, wid, inner);
+}
+function getButton(doc, wid) {
+  const inner = getWidgetInner(doc, wid);
+  const mh = inner.match(/href="([^"]+)"/i);
+  const mt = inner.match(/class="elementor-button-text"[^>]*>([\s\S]*?)<\/span>/i);
+  return [mh ? unescapeHtml(mh[1]) : '', mt ? stripTags(mt[1]) : ''];
+}
+function setButton(doc, wid, href = null, text = null) {
+  let inner = getWidgetInner(doc, wid);
+  if (!inner) return doc;
+  if (href !== null) {
+    const hEsc = escapeHtml(String(href || '').trim());
+    inner = inner.replace(/(href=")[^"]*(")/i, (_, a, b) => a + hEsc + b);
+  }
+  if (text !== null) {
+    const tEsc = escapeHtml(String(text || '').trim());
+    inner = inner.replace(/(class="elementor-button-text"[^>]*>)([\s\S]*?)(<\/span>)/i, (_, a, _b, c) => a + tEsc + c);
+  }
+  return setWidgetInner(doc, wid, inner);
+}
+function getBankCard(doc, wid) {
+  const inner = getWidgetInner(doc, wid);
+  const vals = [];
+  const re = /<p[^>]*>([\s\S]*?)<\/p>/gi;
+  let m;
+  while ((m = re.exec(inner)) !== null) vals.push(stripTags(m[1]));
+  while (vals.length < 3) vals.push('');
+  return vals;
+}
+function setCopyWidget(doc, wid, copyVal) {
+  let inner = getWidgetInner(doc, wid);
+  if (!inner) return doc;
+  const vEsc = escapeHtml(String(copyVal || '').trim());
+  inner = inner.replace(/(spancontent"[^>]*>)[^<]*(<)/i, (_, a, b) => a + vEsc + b);
+  inner = inner.replace(/(data-clipboard-text=")[^"]*(")/i, (_, a, b) => a + vEsc + b);
+  return setWidgetInner(doc, wid, inner);
+}
+function setBankCard(doc, wid, copyWid, bankName, accNum, accOwner) {
+  const b = escapeHtml(String(bankName || '').trim());
+  const n = escapeHtml(String(accNum || '').trim());
+  const o = escapeHtml(String(accOwner || '').trim());
+  doc = setWidgetInner(doc, wid, '<p><strong>' + b + '</strong></p><p>' + n + '</p><p>' + o + '</p>');
+  doc = setCopyWidget(doc, copyWid, String(accNum || '').replace(/\s+/g, ''));
+  return doc;
+}
+function getLoveStory(doc) {
+  const inner = getWidgetInner(doc, '229496e5');
+  if (!inner) return [];
+  const parts = inner.split(/<div\s+class="pp-timeline-item\b/i);
+  const items = [];
+  for (let i = 1; i < parts.length; i++) {
+    const chunk = parts[i];
+    const mRid = chunk.match(/elementor-repeater-item-([a-zA-Z0-9]+)/);
+    const mTitle = chunk.match(/class="pp-timeline-card-title"[^>]*>([\s\S]*?)<\/p>/i);
+    const mCont = chunk.match(/class="pp-timeline-card-content"[^>]*>([\s\S]*?)<\/div>/i);
+    items.push({
+      rid: mRid ? mRid[1] : DEFAULT_STORY_RIDS[(i - 1) % DEFAULT_STORY_RIDS.length],
+      title: mTitle ? stripTags(mTitle[1]) : '',
+      content: mCont ? stripTags(mCont[1]) : ''
+    });
+  }
+  return items;
+}
+function setLoveStory(doc, items) {
+  if (!Array.isArray(items) || !items.length) return doc;
+  const inner = getWidgetInner(doc, '229496e5');
+  if (!inner) return doc;
+  const span = findDivInnerSpan(inner, /<div\s+class="pp-timeline-items">/i, 0);
+  if (!span) return doc;
+  const cards = items.map((it, idx) => {
+    const side = idx % 2 === 0 ? 'left' : 'right';
+    const rid = String(it.rid || '').replace(/[^a-zA-Z0-9]/g, '') || DEFAULT_STORY_RIDS[idx % DEFAULT_STORY_RIDS.length];
+    const titleEsc = escapeHtml(String(it.title || '').trim());
+    const lines = String(it.content || '').trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const contentHtml = lines.length ? lines.map(l => '<p>' + escapeHtml(l) + '</p>').join('') : '<p></p>';
+    return '<div class="pp-timeline-item pp-timeline-item-' + side + ' elementor-repeater-item-' + rid + ' bounce-in">' +
+      '<div class="pp-timeline-card-wrapper"><div class="pp-timeline-card">' +
+      '<div class="pp-timeline-card-title-wrap"><p class="pp-timeline-card-title">' + titleEsc + '</p></div>' +
+      '<div class="pp-timeline-card-content">' + contentHtml + '</div>' +
+      '</div></div>' +
+      '<div class="pp-timeline-marker-wrapper"><div class="pp-timeline-marker"></div></div>' +
+      '<div class="pp-timeline-card-date-wrapper"></div>' +
+      '</div>';
+  });
+  const newInner = inner.slice(0, span[0]) + '<div>' + cards.join('') + '</div>' + inner.slice(span[1]);
+  return setWidgetInner(doc, '229496e5', newInner);
+}
+
+function parseIndexHtml(doc) {
+  const mTitle = doc.match(/<title>([\s\S]*?)<\/title>/i);
+  const mOgDesc = doc.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i);
+  const mCd = doc.match(/(202\d-\d\d-\d\dT\d\d:\d\d):\d\d\+07:00/);
+  const mWa = doc.match(/api\.whatsapp\.com\/send\?phone=([0-9]+)/);
+  const mCal = getWidgetInner(doc, 'bc16427').match(/href="(https:\/\/www\.google\.com\/calendar\/render[^"]+)"/i);
+  const mHide = doc.match(/<style\s+id="hide-unused-sections"[^>]*>([\s\S]*?)<\/style>/i);
+  const hideCss = mHide ? mHide[1] : '';
+
+  const [akadPlace, akadAddr] = getIconBox(doc, '4d3326f6');
+  const [resepsiPlace, resepsiAddr] = getIconBox(doc, '2f37d22d');
+  const [akadMaps] = getButton(doc, '42905bd7');
+  const [resepsiMaps] = getButton(doc, '8f2f34a');
+  const [brideIgUrl, brideIgText] = getButton(doc, '51c51b5e');
+  const [groomIgUrl, groomIgText] = getButton(doc, '6a385f7f');
+  const [b1Name, b1Num, b1Owner] = getBankCard(doc, '57b2ca8a');
+  const [b2Name, b2Num, b2Owner] = getBankCard(doc, '3af0507b');
+  const [, giftAddr] = getBankCard(doc, '223deca4');
+
+  return {
+    site_title: mTitle ? unescapeHtml(mTitle[1].trim()) : '',
+    og_description: mOgDesc ? unescapeHtml(mOgDesc[1].trim()) : '',
+    cover_couple: getHeadingText(doc, '5e28a390'),
+    bride_nick: getHeadingText(doc, '506cfb4f'),
+    bride_full: getHeadingText(doc, '4b178a4d'),
+    bride_parents: getHeadingText(doc, '3d91e276'),
+    bride_ig_text: brideIgText,
+    bride_ig_url: brideIgUrl,
+    groom_nick: getHeadingText(doc, '3a584111'),
+    groom_full: getHeadingText(doc, '3acce975'),
+    groom_parents: getHeadingText(doc, '2b37973e'),
+    groom_ig_text: groomIgText,
+    groom_ig_url: groomIgUrl,
+    countdown_dt: mCd ? mCd[1] : '2027-03-13T08:00',
+    calendar_url: mCal ? unescapeHtml(mCal[1]) : '',
+    akad_title: getHeadingText(doc, '65aa97db'),
+    akad_date: getHeadingText(doc, '53af4f24'),
+    akad_time: getHeadingText(doc, '351d4c60'),
+    akad_place: akadPlace,
+    akad_addr: akadAddr,
+    akad_maps: akadMaps,
+    resepsi_title: getHeadingText(doc, '4ee8efdd'),
+    resepsi_date: getHeadingText(doc, '4b3607dc'),
+    resepsi_time: getHeadingText(doc, '7fe24240'),
+    resepsi_place: resepsiPlace,
+    resepsi_addr: resepsiAddr,
+    resepsi_maps: resepsiMaps,
+    qr_venue: getHeadingText(doc, '3f9600fe'),
+    qr_date: getHeadingText(doc, '2ae83dcb'),
+    qr_session: getHeadingText(doc, 'ad0c1d0'),
+    bank1_name: b1Name,
+    bank1_num: b1Num,
+    bank1_owner: b1Owner,
+    bank2_name: b2Name,
+    bank2_num: b2Num,
+    bank2_owner: b2Owner,
+    gift_addr: giftAddr,
+    wa_number: mWa ? mWa[1] : '6285642646856',
+    hide_gift_registry: hideCss.includes('5efc17b8'),
+    hide_live_streaming: hideCss.includes('18cb2b85'),
+    story_heading: getHeadingText(doc, '6d47aadd'),
+    love_story: getLoveStory(doc),
+    quote_cover: getHeadingText(doc, '2284bba4'),
+    quote_opening: getTextEditor(doc, '2d450fba'),
+    quote_save_date: getHeadingText(doc, '583724d7'),
+    dresscode_note: getTextEditor(doc, '9ffae14'),
+    quote_gallery: getHeadingText(doc, '6fd16ad2'),
+    quote_closing: getTextEditor(doc, 'cf45b52'),
+    gift_intro: getTextEditor(doc, '7d441f96')
+  };
+}
+
+function buildUpdatedIndexHtml(baseDoc, payload) {
+  let doc = baseDoc;
+  const titleEsc = escapeHtml(String(payload.site_title || '').trim());
+  const descEsc = escapeHtml(String(payload.og_description || '').trim());
+  if (titleEsc) {
+    doc = doc.replace(/<title>[\s\S]*?<\/title>/i, () => '<title>' + titleEsc + '</title>');
+    doc = doc.replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/i, (_, a, b) => a + titleEsc + b);
+  }
+  if (descEsc) {
+    doc = doc.replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/i, (_, a, b) => a + descEsc + b);
+  }
+
+  const couple = String(payload.cover_couple || '').trim();
+  if (couple) {
+    ['5e28a390', '7957431a', '6d484527'].forEach(wid => { doc = setHeadingText(doc, wid, couple); });
+  }
+
+  doc = setHeadingText(doc, '506cfb4f', payload.bride_nick);
+  doc = setHeadingText(doc, '4b178a4d', payload.bride_full);
+  doc = setHeadingText(doc, '3d91e276', payload.bride_parents, true);
+  doc = setButton(doc, '51c51b5e', payload.bride_ig_url, payload.bride_ig_text);
+
+  doc = setHeadingText(doc, '3a584111', payload.groom_nick);
+  doc = setHeadingText(doc, '3acce975', payload.groom_full);
+  doc = setHeadingText(doc, '2b37973e', payload.groom_parents, true);
+  doc = setButton(doc, '6a385f7f', payload.groom_ig_url, payload.groom_ig_text);
+
+  const cd = String(payload.countdown_dt || '').trim();
+  if (/^202\d-\d\d-\d\dT\d\d:\d\d$/.test(cd)) {
+    doc = doc.replace(/202\d-\d\d-\d\dT\d\d:\d\d:\d\d\+07:00/g, () => cd + ':00+07:00');
+  }
+
+  const calUrl = String(payload.calendar_url || '').trim();
+  if (calUrl) {
+    let calInner = getWidgetInner(doc, 'bc16427');
+    if (calInner) {
+      const calEsc = escapeHtml(calUrl);
+      calInner = calInner.replace(/(href=")[^"]*(")/i, (_, a, b) => a + calEsc + b);
+      doc = setWidgetInner(doc, 'bc16427', calInner);
+    }
+  }
+
+  doc = setHeadingText(doc, '65aa97db', payload.akad_title);
+  doc = setHeadingText(doc, '53af4f24', payload.akad_date);
+  doc = setHeadingText(doc, '351d4c60', payload.akad_time);
+  doc = setIconBox(doc, '4d3326f6', payload.akad_place, payload.akad_addr);
+  doc = setButton(doc, '42905bd7', payload.akad_maps, null);
+
+  doc = setHeadingText(doc, '4ee8efdd', payload.resepsi_title);
+  doc = setHeadingText(doc, '4b3607dc', payload.resepsi_date);
+  doc = setHeadingText(doc, '7fe24240', payload.resepsi_time);
+  doc = setIconBox(doc, '2f37d22d', payload.resepsi_place, payload.resepsi_addr);
+  doc = setButton(doc, '8f2f34a', payload.resepsi_maps, null);
+
+  doc = setHeadingText(doc, '3f9600fe', payload.qr_venue);
+  doc = setHeadingText(doc, '2ae83dcb', payload.qr_date);
+  doc = setHeadingText(doc, 'ad0c1d0', payload.qr_session);
+
+  const b1n = String(payload.bank1_name || '').trim();
+  const b1num = String(payload.bank1_num || '').trim();
+  const b1own = String(payload.bank1_owner || '').trim();
+  const b2n = String(payload.bank2_name || '').trim();
+  const b2num = String(payload.bank2_num || '').trim();
+  const b2own = String(payload.bank2_owner || '').trim();
+  doc = setBankCard(doc, '57b2ca8a', '45090df6', b1n, b1num, b1own);
+  doc = setBankCard(doc, '3af0507b', '2c70d916', b2n, b2num, b2own);
+
+  const gAddr = String(payload.gift_addr || '').trim();
+  doc = setWidgetInner(doc, '223deca4', '<p><strong>KIRIM KADO</strong></p><p>' + escapeHtml(gAddr) + '</p>');
+  doc = setCopyWidget(doc, '10c0fc25', gAddr);
+
+  const wa = String(payload.wa_number || '').replace(/[^0-9]/g, '');
+  if (wa) {
+    doc = doc.replace(/(api\.whatsapp\.com\/send\?phone=)[0-9]*/g, (_, a) => a + wa);
+  }
+
+  const opt1 = b1n + ' (' + b1own.replace(/^a\.n\.\s*/i, '').trim() + ')';
+  const opt2 = b2n + ' (' + b2own.replace(/^a\.n\.\s*/i, '').trim() + ')';
+  doc = doc.replace(/(<select[^>]*name="wdp-form-rekening"[^>]*>)([\s\S]*?)(<\/select>)/i, (full, a, body, c) => {
+    const opts = body.match(/<option[^>]*>[\s\S]*?<\/option>/gi);
+    if (opts && opts.length >= 3) {
+      const e1 = escapeHtml(opt1);
+      const e2 = escapeHtml(opt2);
+      opts[1] = '<option value="' + e1 + '">' + e1 + '</option>';
+      opts[2] = '<option value="' + e2 + '">' + e2 + '</option>';
+      return a + opts.join('') + c;
+    }
+    return full;
+  });
+
+  if (payload.story_heading) doc = setHeadingText(doc, '6d47aadd', payload.story_heading);
+  if (Array.isArray(payload.love_story)) doc = setLoveStory(doc, payload.love_story);
+
+  doc = setHeadingText(doc, '2284bba4', payload.quote_cover);
+  doc = setTextEditor(doc, '2d450fba', payload.quote_opening);
+  doc = setHeadingText(doc, '583724d7', payload.quote_save_date);
+  doc = setTextEditor(doc, '9ffae14', payload.dresscode_note);
+  doc = setHeadingText(doc, '6fd16ad2', payload.quote_gallery);
+  doc = setTextEditor(doc, 'cf45b52', payload.quote_closing);
+  doc = setTextEditor(doc, '7d441f96', payload.gift_intro);
+
+  const selectors = [];
+  if (payload.hide_gift_registry) selectors.push('#tombol-konfgift', '.elementor-element-2ce78756', '.elementor-element-5efc17b8', '.elementor-element-348326df');
+  if (payload.hide_live_streaming) selectors.push('.elementor-element-18cb2b85');
+  const cssBody = selectors.length ? (selectors.join(', ') + ' { display: none !important; }') : '/* all sections visible */';
+  const styleBlock = '<style id="hide-unused-sections">\n  ' + cssBody + '\n</style>';
+  if (/<style\s+id="hide-unused-sections"[^>]*>[\s\S]*?<\/style>/i.test(doc)) {
+    doc = doc.replace(/<style\s+id="hide-unused-sections"[^>]*>[\s\S]*?<\/style>/i, () => styleBlock);
+  } else {
+    doc = doc.replace('</head>', () => styleBlock + '\n</head>');
+  }
+
+  return doc;
+}
+
+/* ===== NETLIFY API ===== */
+async function netlifyApi(path, opts = {}) {
+  const headers = Object.assign({ 'Authorization': 'Bearer ' + state.token }, opts.headers || {});
+  const res = await fetch('https://api.netlify.com/api/v1' + path, Object.assign({}, opts, { headers }));
+  const text = await res.text();
+  let json = null;
+  try { json = text ? JSON.parse(text) : null; } catch (_) {}
+  if (!res.ok) {
+    if (res.status === 401) throw new Error('Token Netlify tidak valid atau kedaluwarsa (401).');
+    if (res.status === 404) throw new Error('Situs Netlify tidak ditemukan (404). Cek alamat situs.');
+    throw new Error((json && (json.message || json.error)) || ('Netlify API Error ' + res.status));
+  }
+  return json;
+}
+
+async function sha1Hex(uint8) {
+  const hashBuf = await crypto.subtle.digest('SHA-1', uint8);
+  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* ===== AUTH & INIT ===== */
+async function doLogin(silent = false) {
+  const siteRaw = document.getElementById('loginSite').value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  const tok = document.getElementById('loginToken').value.trim();
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  if (!siteRaw || !tok) {
+    if (!silent) errEl.textContent = 'Alamat situs dan Personal Access Token wajib diisi.';
+    return;
+  }
+  const btn = document.getElementById('btnLogin');
+  btn.disabled = true;
+  btn.textContent = 'Memverifikasi...';
+  try {
+    state.token = tok;
+    state.siteInput = siteRaw;
+    const info = await netlifyApi('/sites/' + encodeURIComponent(siteRaw));
+    state.siteId = info.id || siteRaw;
+    state.siteName = info.name || siteRaw;
+    state.liveUrl = info.ssl_url || info.url || ('https://' + siteRaw);
+
+    if (document.getElementById('rememberToken').checked) {
+      localStorage.setItem(STORAGE_SITE_KEY, siteRaw);
+      localStorage.setItem(STORAGE_TOKEN_KEY, tok);
+    } else {
+      localStorage.removeItem(STORAGE_TOKEN_KEY);
+    }
+
+    document.getElementById('loginShell').classList.add('hidden');
+    document.getElementById('adminApp').classList.remove('hidden');
+    document.getElementById('headerSub').textContent = 'Terhubung ke ' + state.liveUrl.replace(/^https?:\/\//, '');
+    document.getElementById('btnViewLive').href = state.liveUrl;
+    document.getElementById('connInfo').innerHTML =
+      'Situs: <b>' + escapeHtml(state.siteName) + '</b><br>' +
+      'URL Live: <a href="' + escapeHtml(state.liveUrl) + '" target="_blank" rel="noopener">' + escapeHtml(state.liveUrl) + '</a><br>' +
+      'Site ID: <code>' + escapeHtml(state.siteId) + '</code>';
+
+    await reloadFromLive();
+    loadDeployHistory();
+  } catch (e) {
+    if (!silent) errEl.textContent = e.message;
+    else {
+      document.getElementById('loginShell').classList.remove('hidden');
+      document.getElementById('adminApp').classList.add('hidden');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Masuk ke Mode Admin';
+  }
+}
+
+function logout() {
+  localStorage.removeItem(STORAGE_TOKEN_KEY);
+  state.token = '';
+  Object.values(state.stagedFiles).forEach(s => { if (s.previewUrl) URL.revokeObjectURL(s.previewUrl); });
+  state.stagedFiles = {};
+  state.textDirty = false;
+  document.getElementById('loginToken').value = '';
+  document.getElementById('adminApp').classList.add('hidden');
+  document.getElementById('loginShell').classList.remove('hidden');
+  toast('Berhasil keluar dan token dihapus dari browser.');
+}
+
+async function reloadFromLive() {
+  try {
+    const res = await fetch('./index.html?nocache=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('Gagal memuat index.html (' + res.status + ')');
+    state.rawIndexHtml = await res.text();
+    const parsed = parseIndexHtml(state.rawIndexHtml);
+    renderForm(parsed);
+    state.textDirty = false;
+    state.mediaCacheBust = Date.now();
+    renderMedia();
+    renderStoryPhoto();
+    updateStatusBar();
+    toast('Data undangan berhasil dimuat.');
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+/* ===== RENDERING ===== */
+function renderForm(data) {
+  TEXT_FIELDS.forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.value = data[k] || '';
+  });
+  CHECK_FIELDS.forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.checked = !!data[k];
+  });
+  state.storyItems = Array.isArray(data.love_story) ? data.love_story.map(x => ({ ...x })) : [];
+  renderStoryList();
+}
+
+function renderStoryList() {
+  const wrap = document.getElementById('storyList');
+  wrap.innerHTML = '';
+  if (!state.storyItems.length) {
+    wrap.innerHTML = '<div class="hint">Belum ada tahap cerita. Klik + Tambah Tahap untuk menambahkan.</div>';
+    return;
+  }
+  state.storyItems.forEach((item, idx) => {
+    const box = document.createElement('div');
+    box.className = 'story-item';
+    box.innerHTML = '<div class="story-head"><span class="story-badge">Tahap ' + (idx + 1) + '</span><div class="story-tools"><button type="button" class="btn btn-outline btn-sm" data-act="up">Naik</button><button type="button" class="btn btn-outline btn-sm" data-act="down">Turun</button><button type="button" class="btn btn-danger btn-sm" data-act="del">Hapus</button></div></div><div class="field"><label>Judul Tahap / Tahun</label><input data-f="title"></div><div class="field" style="margin-bottom:0"><label>Cerita</label><textarea data-f="content"></textarea></div>';
+    const inpT = box.querySelector('[data-f="title"]');
+    const inpC = box.querySelector('[data-f="content"]');
+    inpT.value = item.title || '';
+    inpC.value = item.content || '';
+    inpT.oninput = e => { state.storyItems[idx].title = e.target.value; state.textDirty = true; updateStatusBar(); };
+    inpC.oninput = e => { state.storyItems[idx].content = e.target.value; state.textDirty = true; updateStatusBar(); };
+    box.querySelector('[data-act="up"]').onclick = () => moveStory(idx, -1);
+    box.querySelector('[data-act="down"]').onclick = () => moveStory(idx, 1);
+    box.querySelector('[data-act="del"]').onclick = () => removeStory(idx);
+    wrap.appendChild(box);
+  });
+}
+function addStoryItem() {
+  state.storyItems.push({ rid: '', title: 'Tahap Baru', content: '' });
+  state.textDirty = true;
+  renderStoryList();
+  updateStatusBar();
+}
+function moveStory(idx, delta) {
+  const target = idx + delta;
+  if (target < 0 || target >= state.storyItems.length) return;
+  const tmp = state.storyItems[idx];
+  state.storyItems[idx] = state.storyItems[target];
+  state.storyItems[target] = tmp;
+  state.textDirty = true;
+  renderStoryList();
+  updateStatusBar();
+}
+function removeStory(idx) {
+  if (state.storyItems.length <= 1) { toast('Minimal harus ada 1 tahap cerita.', true); return; }
+  state.storyItems.splice(idx, 1);
+  state.textDirty = true;
+  renderStoryList();
+  updateStatusBar();
+}
+
+function renderStoryPhoto() {
+  const wrap = document.getElementById('storyPhotoCard');
+  const it = MEDIA_SLOTS.find(m => m.slot === 'assets/couple/love-story.webp');
+  if (!it) return;
+  const staged = state.stagedFiles[it.slot];
+  const url = staged ? staged.previewUrl : ('./' + it.slot + '?v=' + state.mediaCacheBust);
+  wrap.innerHTML = '<div class="mcard' + (staged ? ' staged' : '') + '"><div class="mprev">' + (staged ? '<span class="mbadge">Siap Tayang</span>' : '') + '<img src="' + url + '" alt=""></div><div class="mbody"><div class="mtitle">' + it.label + '</div><div class="mmeta">' + it.slot + (staged ? (' • Baru (' + staged.sizeKb + ' KB)') : '') + '</div><div class="mactions"><button type="button" class="btn btn-outline btn-sm" data-pick>Ganti Foto</button>' + (staged ? '<button type="button" class="btn btn-danger btn-sm" data-cancel>Batal</button>' : '') + '</div></div></div>';
+  wrap.querySelector('[data-pick]').onclick = () => pickFile(it);
+  const cBtn = wrap.querySelector('[data-cancel]');
+  if (cBtn) cBtn.onclick = () => unstageFile(it.slot);
+}
+
+function renderMedia() {
+  const groups = {};
+  MEDIA_SLOTS.forEach(it => { (groups[it.group] = groups[it.group] || []).push(it); });
+  const wrap = document.getElementById('mediaContainer');
+  wrap.innerHTML = '';
+  Object.keys(groups).forEach(g => {
+    const sec = document.createElement('div');
+    sec.className = 'media-group';
+    sec.innerHTML = '<h3>' + g + '</h3><div class="media-grid"></div>';
+    const grid = sec.querySelector('.media-grid');
+    groups[g].forEach(it => {
+      const staged = state.stagedFiles[it.slot];
+      const url = staged ? staged.previewUrl : ('./' + it.slot + '?v=' + state.mediaCacheBust);
+      let prev = '';
+      if (it.type === 'image') prev = '<img src="' + url + '" loading="lazy" alt="">';
+      else if (it.type === 'video') prev = '<video src="' + url + '" controls muted playsinline></video>';
+      else prev = '<audio src="' + url + '" controls></audio>';
+      const card = document.createElement('div');
+      card.className = 'mcard' + (staged ? ' staged' : '');
+      card.innerHTML = '<div class="mprev">' + (staged ? '<span class="mbadge">Siap Tayang</span>' : '') + prev + '</div><div class="mbody"><div class="mtitle">' + it.label + '</div><div class="mmeta">' + it.slot + (staged ? (' • Baru (' + staged.sizeKb + ' KB)') : '') + '</div><div class="mactions"><button type="button" class="btn btn-outline btn-sm" data-pick>Ganti File</button>' + (staged ? '<button type="button" class="btn btn-danger btn-sm" data-cancel>Batal</button>' : '') + '</div></div>';
+      card.querySelector('[data-pick]').onclick = () => pickFile(it);
+      const cBtn = card.querySelector('[data-cancel]');
+      if (cBtn) cBtn.onclick = () => unstageFile(it.slot);
+      grid.appendChild(card);
+    });
+    wrap.appendChild(sec);
+  });
+}
+
+/* ===== IN-BROWSER WEBP CONVERSION & STAGING ===== */
+function pickFile(item) {
+  state.currentSlot = item;
+  const inp = document.getElementById('filePicker');
+  inp.value = '';
+  inp.accept = item.type === 'image' ? 'image/*' : (item.type === 'video' ? 'video/*' : 'audio/*');
+  inp.click();
+}
+
+function unstageFile(slot) {
+  const old = state.stagedFiles[slot];
+  if (old && old.previewUrl) URL.revokeObjectURL(old.previewUrl);
+  delete state.stagedFiles[slot];
+  renderMedia();
+  renderStoryPhoto();
+  updateStatusBar();
+}
+
+async function convertImageToWebpBytes(file) {
+  let bmp = null;
+  if ('createImageBitmap' in window) {
+    try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (_) {}
+  }
+  if (!bmp) {
+    bmp = await new Promise((resolve, reject) => {
+      const img = new Image();
+      const u = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(u); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(u); reject(new Error('Gagal membaca gambar.')); };
+      img.src = u;
+    });
+  }
+  const maxDim = 2000;
+  let w = bmp.width, h = bmp.height;
+  if (w > maxDim || h > maxDim) {
+    const ratio = Math.min(maxDim / w, maxDim / h);
+    w = Math.round(w * ratio);
+    h = Math.round(h * ratio);
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(bmp, 0, 0, w, h);
+  if (bmp.close) bmp.close();
+  const blob = await new Promise((resolve, reject) => {
+    canvas.toBlob(b => b ? resolve(b) : reject(new Error('Browser gagal mengonversi ke WebP.')), 'image/webp', 0.88);
+  });
+  const buf = await blob.arrayBuffer();
+  return { bytes: new Uint8Array(buf), blob };
+}
+
+document.getElementById('filePicker').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  const slotObj = state.currentSlot;
+  if (!file || !slotObj) return;
+  try {
+    toast('Memproses ' + slotObj.label + '...');
+    let bytes, blob;
+    if (slotObj.type === 'image') {
+      const out = await convertImageToWebpBytes(file);
+      bytes = out.bytes;
+      blob = out.blob;
+    } else {
+      const buf = await file.arrayBuffer();
+      bytes = new Uint8Array(buf);
+      blob = file;
+    }
+    if (state.stagedFiles[slotObj.slot] && state.stagedFiles[slotObj.slot].previewUrl) {
+      URL.revokeObjectURL(state.stagedFiles[slotObj.slot].previewUrl);
+    }
+    state.stagedFiles[slotObj.slot] = {
+      bytes,
+      previewUrl: URL.createObjectURL(blob),
+      sizeKb: (bytes.byteLength / 1024).toFixed(1)
+    };
+    renderMedia();
+    renderStoryPhoto();
+    updateStatusBar();
+    toast(slotObj.label + ' siap ditayangkan (' + (bytes.byteLength / 1024).toFixed(1) + ' KB). Klik Simpan & Publish.');
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+/* ===== PUBLISH TO NETLIFY (DELTA FILE DIGEST API) ===== */
+function collectPayload() {
+  const payload = { love_story: state.storyItems };
+  TEXT_FIELDS.forEach(k => { const el = document.getElementById(k); if (el) payload[k] = el.value; });
+  CHECK_FIELDS.forEach(k => { const el = document.getElementById(k); if (el) payload[k] = el.checked; });
+  return payload;
+}
+
+async function fetchBaseFileMap() {
+  const map = {};
+  try {
+    const files = await netlifyApi('/sites/' + encodeURIComponent(state.siteId) + '/files');
+    if (Array.isArray(files)) {
+      files.forEach(f => {
+        if (f && f.path && f.sha) {
+          const p = f.path.startsWith('/') ? f.path : ('/' + f.path);
+          map[p] = f.sha;
+        }
+      });
+    }
+  } catch (_) {}
+  try {
+    const r = await fetch('./admin-manifest.json?nocache=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) {
+      const m = await r.json();
+      if (m && typeof m === 'object') {
+        Object.keys(m).forEach(k => {
+          const p = k.startsWith('/') ? k : ('/' + k);
+          if (!map[p]) map[p] = m[k];
+        });
+      }
+    }
+  } catch (_) {}
+  if (Object.keys(map).length < 5) {
+    throw new Error('Daftar file situs dari Netlify tidak lengkap. Pastikan situs sudah pernah di-deploy sebelumnya.');
+  }
+  return map;
+}
+
+async function publishChanges() {
+  const btn = document.getElementById('btnPublish');
+  btn.disabled = true;
+  setProgress(true, 10, 'Membaca daftar file aktif dari Netlify...');
+  try {
+    const filesMap = await fetchBaseFileMap();
+    setProgress(true, 25, 'Menyusun pembaruan index.html & file media...');
+
+    const updatedHtml = buildUpdatedIndexHtml(state.rawIndexHtml, collectPayload());
+    const encoder = new TextEncoder();
+    const htmlBytes = encoder.encode(updatedHtml);
+    const htmlSha = await sha1Hex(htmlBytes);
+
+    const shaToUploads = {};
+    function addUpload(path, bytes, sha) {
+      const norm = path.startsWith('/') ? path : ('/' + path);
+      filesMap[norm] = sha;
+      if (!shaToUploads[sha]) shaToUploads[sha] = [];
+      shaToUploads[sha].push({ path: norm, bytes });
+    }
+    addUpload('/index.html', htmlBytes, htmlSha);
+
+    const stagedKeys = Object.keys(state.stagedFiles);
+    for (let i = 0; i < stagedKeys.length; i++) {
+      const slot = stagedKeys[i];
+      const item = state.stagedFiles[slot];
+      const sSha = await sha1Hex(item.bytes);
+      addUpload('/' + slot, item.bytes, sSha);
+    }
+
+    // Update admin-manifest.json ikut dalam deploy
+    const manifestCopy = Object.assign({}, filesMap);
+    delete manifestCopy['/admin-manifest.json'];
+    const manifestBytes = encoder.encode(JSON.stringify(manifestCopy));
+    const manifestSha = await sha1Hex(manifestBytes);
+    addUpload('/admin-manifest.json', manifestBytes, manifestSha);
+
+    setProgress(true, 45, 'Mengirim ringkasan file (' + Object.keys(filesMap).length + ' file) ke Netlify...');
+    const deploy = await netlifyApi('/sites/' + encodeURIComponent(state.siteId) + '/deploys', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ files: filesMap })
+    });
+
+    const required = Array.isArray(deploy.required) ? deploy.required : [];
+    const toUpload = [];
+    required.forEach(sha => {
+      if (shaToUploads[sha]) shaToUploads[sha].forEach(u => toUpload.push(u));
+    });
+
+    if (toUpload.length > 0) {
+      for (let i = 0; i < toUpload.length; i++) {
+        const u = toUpload[i];
+        const pct = 50 + Math.round(((i + 1) / toUpload.length) * 40);
+        setProgress(true, pct, 'Mengunggah (' + (i + 1) + '/' + toUpload.length + '): ' + u.path + ' (' + (u.bytes.byteLength / 1024).toFixed(1) + ' KB)...');
+        const encPath = u.path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
+        await netlifyApi('/deploys/' + encodeURIComponent(deploy.id) + '/files/' + encPath, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/octet-stream' },
+          body: u.bytes
+        });
+      }
+    }
+
+    setProgress(true, 95, 'Menyelesaikan penayangan di CDN Netlify...');
+    for (let attempt = 0; attempt < 8; attempt++) {
+      await new Promise(r => setTimeout(r, 900));
+      try {
+        const st = await netlifyApi('/deploys/' + encodeURIComponent(deploy.id));
+        if (st && st.state === 'ready') break;
+      } catch (_) { break; }
+    }
+
+    state.rawIndexHtml = updatedHtml;
+    Object.values(state.stagedFiles).forEach(s => { if (s.previewUrl) URL.revokeObjectURL(s.previewUrl); });
+    state.stagedFiles = {};
+    state.textDirty = false;
+    state.mediaCacheBust = Date.now();
+    renderMedia();
+    renderStoryPhoto();
+    updateStatusBar();
+    loadDeployHistory();
+
+    setProgress(false);
+    toast('Berhasil tayang! Hanya ' + toUpload.length + ' file yang diunggah ke Netlify.');
+  } catch (err) {
+    setProgress(false);
+    toast('Gagal publish: ' + err.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ===== HISTORY & ROLLBACK ===== */
+async function loadDeployHistory() {
+  const wrap = document.getElementById('deployHistory');
+  wrap.innerHTML = '<div class="hint">Memuat riwayat deploy...</div>';
+  try {
+    const list = await netlifyApi('/sites/' + encodeURIComponent(state.siteId) + '/deploys?per_page=10');
+    if (!Array.isArray(list) || !list.length) {
+      wrap.innerHTML = '<div class="hint">Belum ada riwayat deploy.</div>';
+      return;
+    }
+    wrap.innerHTML = '';
+    list.forEach((d, idx) => {
+      const dt = d.published_at || d.created_at || '';
+      const fmt = dt ? new Date(dt).toLocaleString('id-ID') : '-';
+      const isLive = idx === 0 && d.state === 'ready';
+      const row = document.createElement('div');
+      row.className = 'deploy-row';
+      row.innerHTML = '<div><div><strong>' + fmt + '</strong> ' + (isLive ? '<span class="pill">Aktif Sekarang</span>' : '<span class="pill old">' + escapeHtml(d.state || '-') + '</span>') + '</div><div class="hint">ID: <code>' + escapeHtml((d.id || '').slice(0, 12)) + '</code></div></div>' +
+        (isLive ? '' : '<button type="button" class="btn btn-outline btn-sm">Pulihkan Versi Ini</button>');
+      const btn = row.querySelector('button');
+      if (btn) btn.onclick = () => restoreDeploy(d.id, fmt);
+      wrap.appendChild(row);
+    });
+  } catch (e) {
+    wrap.innerHTML = '<div class="hint" style="color:var(--err)">' + escapeHtml(e.message) + '</div>';
+  }
+}
+
+async function restoreDeploy(deployId, label) {
+  if (!confirm('Pulihkan situs publik ke versi tanggal ' + label + '?')) return;
+  setProgress(true, 60, 'Memulihkan versi ' + label + ' di Netlify...', 'Memulihkan Versi...');
+  try {
+    await netlifyApi('/sites/' + encodeURIComponent(state.siteId) + '/deploys/' + encodeURIComponent(deployId) + '/restore', { method: 'POST' });
+    await new Promise(r => setTimeout(r, 1500));
+    setProgress(false);
+    await reloadFromLive();
+    loadDeployHistory();
+    toast('Versi sebelumnya berhasil dipulihkan!');
+  } catch (e) {
+    setProgress(false);
+    toast('Gagal memulihkan: ' + e.message, true);
+  }
+}
+
+function downloadHtmlBackup() {
+  const html = buildUpdatedIndexHtml(state.rawIndexHtml, collectPayload());
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index-backup-' + new Date().toISOString().slice(0, 10) + '.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ===== TRACK DIRTY INPUTS & AUTO-LOGIN ===== */
+TEXT_FIELDS.forEach(k => {
+  const el = document.getElementById(k);
+  if (el) el.addEventListener('input', () => { state.textDirty = true; updateStatusBar(); });
+});
+CHECK_FIELDS.forEach(k => {
+  const el = document.getElementById(k);
+  if (el) el.addEventListener('change', () => { state.textDirty = true; updateStatusBar(); });
+});
+
+(function boot() {
+  const savedSite = localStorage.getItem(STORAGE_SITE_KEY) || DEFAULT_SITE;
+  const savedTok = localStorage.getItem(STORAGE_TOKEN_KEY) || '';
+  document.getElementById('loginSite').value = savedSite;
+  document.getElementById('loginToken').value = savedTok;
+  if (savedTok) doLogin(true);
+})();
+</script>
+</body>
+</html>

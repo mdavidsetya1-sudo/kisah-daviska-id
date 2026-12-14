@@ -1,0 +1,29 @@
+﻿@font-face {
+  font-family: 'belgiano-serif';
+  src: url('../fonts/8543Belgiano-Serif.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'neutica';
+  src: url('../fonts/3858Neutica.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NewYork';
+  src: url('../fonts/NewYork-Webfont.woff2') format('woff2'),
+       url('../fonts/6105NewYork.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'newyork';
+  src: url('../fonts/NewYork-Webfont.woff2') format('woff2'),
+       url('../fonts/6105NewYork.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Seasons';
+  src: url('../fonts/TheSeasons.woff2') format('woff2'),
+       url('../fonts/the-seasons.woff') format('woff'),
+       url('../fonts/the-seasons.ttf') format('truetype');
+  font-display: swap;
+}

@@ -1,0 +1,20 @@
+﻿@font-face {
+  font-family: 'belgiano-serif';
+  src: url('../fonts/8543Belgiano-Serif.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'perfect-harmony';
+  src: url('../fonts/2690Perfect-Harmony.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'angsana';
+  src: url('../fonts/5403Angsana.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Angsana';
+  src: url('../fonts/5403Angsana.woff2') format('woff2');
+  font-display: swap;
+}
